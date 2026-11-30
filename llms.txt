@@ -8,7 +8,7 @@ Full CV as plain text: https://bakeyeon.github.io/llms-full.txt
 - [Home and About](https://bakeyeon.github.io/): research summary, interests, recent work, news
 - [Research](https://bakeyeon.github.io/research.html): MA thesis, The Grue Divide, Light Verbs, modal particle studies, applied alignment work (RLHF data for Korean)
 - [Experience](https://bakeyeon.github.io/experience.html): RLHF data for Korean LLM alignment (DeepL), localization QA, earlier strategy and marketing
-- [Education](https://bakeyeon.github.io/education.html): MA Linguistics (Computational Linguistics), Göttingen; computer science coursework, TU Darmstadt; BA, Pusan National University
+- [Education](https://bakeyeon.github.io/education.html): MA Linguistics (focus: computational linguistics), Göttingen; computer science coursework, TU Darmstadt; BA, Pusan National University
 - [Awards and certificates](https://bakeyeon.github.io/certificates.html): Google Cloud TPU Research Cloud grant, national scholarship, competition awards, C1 in English and German
 - [News](https://bakeyeon.github.io/news.html)
 - [CV, full text](https://bakeyeon.github.io/llms-full.txt): every section of the public CV (experience, education, awards, certifications, projects)
