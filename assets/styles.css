@@ -145,6 +145,7 @@ img, svg { display: block; max-width: 100%; }
 .intro .lead { font-size: clamp(22px, 3vw, 34px); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; max-width: 26ch; margin: 0 0 var(--space-40); text-wrap: balance; }
 .intro.about { padding-top: 0; }
 .alias { display: block; margin-top: var(--space-4); }
+.avatar { display: block; width: 128px; height: 128px; border-radius: var(--radius-full); object-fit: cover; margin-bottom: var(--space-16); box-shadow: 0 0 0 1px var(--line); }
 .news { list-style: none; margin: 0; padding: 0; }
 .news li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-16); padding: var(--space-16) 0; border-top: 1px solid var(--line); }
 .news li:first-child { border-top: 0; padding-top: 0; }
