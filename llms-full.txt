@@ -26,7 +26,7 @@ Computational linguist working at the intersection of empirical linguistics and 
 ## Publications and key research
 
 - Park, K. (2026). The Grue Divide: When Cognitive Accuracy Doesn't Predict Affective Alignment. Poster, PANDORA @ EMNLP 2026. Sole author; developed from the author's MA thesis. Paper: https://aclanthology.org/2026.pandora-1.2 · Experiment platform: https://bakeyeon.github.io/colorfish/
-- MA thesis: "Can the Use of Derivatives Affect Cognition? A Large-Scale Empirical Study on Morphological Derivation and the Korean Blue-Green Spectrum." University of Göttingen, 2026. https://publications.goettingen-research-online.de/handle/2/182236
+- MA thesis: "Can the Use of Derivatives Affect Cognition? A Large-Scale Empirical Study on Morphological Derivation and the Korean Blue-Green Spectrum." University of Göttingen, 2026. Supervisors: Prof. Dr. Stavros Skopeteas, Prof. Dr. Jacopo Romoli. https://publications.goettingen-research-online.de/handle/2/182236
 - Park, K. (2024). Modalpartikeln: Can Sentiments Survive Translation with Emojis? Term paper. https://doi.org/10.5281/zenodo.24326143
 - Park, K. (2025). How Much Sentiment Can Be Carried by Modal Particles? Term paper. https://doi.org/10.5281/zenodo.24326464
 - Public-facing research writing: "Can We Translate Our Sentiments?" (GoPenAI on Medium, 2026). An accessible piece revisiting 2024 term-paper research on cross-lingual emotional nuance and perceptual color cognition, featured in DeepL Bridges launch materials (https://www.deepl.com/en/blog/connecting-insights-deepl-bridges). https://blog.gopenai.com/can-we-translate-our-sentiments-140c55822ead
@@ -67,7 +67,7 @@ Computational linguist working at the intersection of empirical linguistics and 
 
 ## Education
 
-- M.A. in Linguistics, Georg-August-Universität Göttingen, 2023–2026. GPA 1.4 (German scale, 1.0 best; "sehr gut"); MA thesis grade 1.0.
+- M.A. in Linguistics, Georg-August-Universität Göttingen, 2023–2026. GPA 1.4 (German scale, 1.0 best; "sehr gut"); MA thesis grade 1.0. Thesis supervisors: Prof. Dr. Stavros Skopeteas and Prof. Dr. Jacopo Romoli.
 - Pre-MBA (Social Entrepreneurship Management Program), KAIST College of Business, 2016. Selected as key talent alongside the CEO of Minor to Winner; program fully sponsored by SK Group.
 - B.A. in English Literature and Languages (minor: Mass Communication), Pusan National University, 2011–2015, including a winter exchange term at Seoul National University (2013).
 - Teaching Korean as a Foreign Language Program, NILE Korea, 2023–2024.
