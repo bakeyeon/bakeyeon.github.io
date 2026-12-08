@@ -45,7 +45,7 @@ Computational linguist working at the intersection of empirical linguistics and 
 
 ## Work experience
 
-### Freelance Linguistic Editor, AI Alignment (Korean/English): DeepL SE, Language Data Team, Research (Nov 2024 – present, remote)
+### Freelance Linguistic Editor (Korean/English): DeepL SE, Language Data Team, Research (Nov 2024 – present, remote)
 - Human-in-the-loop RLHF alignment: preference ranking, minimal-error editing and full rewriting to build gold-standard datasets for Korean LLM alignment. Formulated structural linguistic rationales and proposed new decision criteria for cross-lingual semantic ambiguity (KO–EN).
 - Part of DeepL Bridges Early Access; research on linguistic nuance featured in official platform launch materials, including work on modal-particle sentiment and emoji-mediated translation, and the survey platform built for the "Grue Divide" paper (poster, PANDORA workshop, EMNLP 2026).
 
