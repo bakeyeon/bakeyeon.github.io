@@ -4,6 +4,12 @@
 
 Full CV as plain text: https://bakeyeon.github.io/llms-full.txt
 
+## Researcher profiles
+- Google Scholar: https://scholar.google.com/citations?user=CzCE0C0AAAAJ
+- ORCID: https://orcid.org/0000-0002-2854-0127
+- LinkedIn: https://www.linkedin.com/in/bakeyeon/
+- GitHub: https://github.com/bakeyeon
+
 ## Profile
 - [Home and About](https://bakeyeon.github.io/): research summary, interests, recent work, news
 - [Research](https://bakeyeon.github.io/research.html): MA thesis, The Grue Divide, Light Verbs, modal particle studies, applied alignment work (RLHF data for Korean)
@@ -23,9 +29,3 @@ Full CV as plain text: https://bakeyeon.github.io/llms-full.txt
 
 ## Talks
 - Invited speaker, APAC AI for Science DevFest 2026 (Google Researcher Groups, GDG AI for Science), Nov 27–28, 2026 (session: Fri, Nov 27, 9:20–9:50 AM GMT+1): "Beyond Benchmarks: Why Empirical Linguistics Is Essential for AI Alignment and Evaluation". Talk page, recording and slides: https://bakeyeon.github.io/talk.html · Summary of the talk: https://bakeyeon.github.io/llms-full.txt
-
-## Elsewhere
-- Google Scholar: https://scholar.google.com/citations?user=CzCE0C0AAAAJ
-- ORCID: https://orcid.org/0000-0002-2854-0127
-- LinkedIn: https://www.linkedin.com/in/bakeyeon/
-- GitHub: https://github.com/bakeyeon
