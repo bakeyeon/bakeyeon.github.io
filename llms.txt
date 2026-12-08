@@ -16,7 +16,7 @@ Full CV as plain text: https://bakeyeon.github.io/llms-full.txt
 
 ## Publications
 - Park, K. (2026). The Grue Divide: When Cognitive Accuracy Doesn't Predict Affective Alignment. PANDORA Workshop @ EMNLP 2026. https://aclanthology.org/2026.pandora-1.2/
-- Park, K. (2026). Can the Use of Derivatives Affect Cognition? A Large-Scale Empirical Study on Morphological Derivation and the Korean Blue-Green Spectrum. MA thesis, University of Göttingen.
+- Park, K. (2026). Can the Use of Derivatives Affect Cognition? A Large-Scale Empirical Study on Morphological Derivation and the Korean Blue-Green Spectrum. MA thesis, University of Göttingen. https://publications.goettingen-research-online.de/handle/2/182236
 - Park, K. (2026). Light Verbs, Heavy Meaning? Working paper. https://github.com/bakeyeon/light-verbs-heavy-meaning
 - Park, K. (2024). Modalpartikeln: Can Sentiments Survive Translation with Emojis? Term paper. https://doi.org/10.5281/zenodo.24326143
 - Park, K. (2025). How Much Sentiment Can Be Carried by Modal Particles? Term paper. https://doi.org/10.5281/zenodo.24326464
