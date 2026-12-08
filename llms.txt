@@ -22,7 +22,7 @@ Full CV as plain text: https://bakeyeon.github.io/llms-full.txt
 - Park, K. (2025). How Much Sentiment Can Be Carried by Modal Particles? Term paper. https://doi.org/10.5281/zenodo.24326464
 
 ## Talks
-- Invited speaker, APAC AI for Science DevFest 2026 (Google Researcher Groups, GDG AI for Science), Nov 27–28, 2026 (session: Fri, Nov 27, 9:20–9:50 AM GMT+1)
+- Invited speaker, APAC AI for Science DevFest 2026 (Google Researcher Groups, GDG AI for Science), Nov 27–28, 2026 (session: Fri, Nov 27, 9:20–9:50 AM GMT+1): "Beyond Benchmarks: Why Empirical Linguistics Is Essential for AI Alignment and Evaluation". Talk page, recording and slides: https://bakeyeon.github.io/talk.html · Summary of the talk: https://bakeyeon.github.io/llms-full.txt
 
 ## Elsewhere
 - Google Scholar: https://scholar.google.com/citations?user=CzCE0C0AAAAJ
