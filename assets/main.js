@@ -127,11 +127,6 @@
 
   // News: one list in assets/news.js feeds the home strip (latest few) and the full archive
   if (Array.isArray(window.NEWS)) {
-    const row = n => '<li><span class="gloss">' + n.label + '</span><span>' + n.text + '</span></li>';
-    document.querySelectorAll('ul.news[data-limit]').forEach(ul => {
-      ul.innerHTML = window.NEWS.slice(0, Number(ul.dataset.limit) || 4).map(row).join('');
-    });
-    // home: the latest few as cards, each with a small two-tone icon by kind
     const ICON = {
       community: '<circle cx="9" cy="9" r="3.2" class="f"/><circle cx="16" cy="10" r="2.6" class="f2"/><path d="M9 5.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM3.8 19c.5-3 2.5-4.6 5.2-4.6s4.7 1.6 5.2 4.6M16 7.4a2.6 2.6 0 1 1 0 5.2M17.4 14.6c1.8.4 2.9 1.8 3.2 4.4"/><path d="M12 3.2l.5 1 1 .2-.8.7.2 1-.9-.5-.9.5.2-1-.8-.7 1-.2z" class="spark"/>',
       milestone: '<path d="M12 4 2.5 9 12 14l9.5-5z" class="f"/><path d="M12 4 2.5 9 12 14l9.5-5zM6.5 11.2V16c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3v-4.8M21.5 9v5.2"/><circle cx="21.5" cy="15.4" r="1.1" class="f2"/>',
@@ -144,6 +139,11 @@
     };
     const TINT = { community: 'mint', milestone: 'lilac', talk: 'peach', event: 'sky', paper: 'mint', writing: 'sun', award: 'sun', work: 'sky' };
     const TAG = { community: 'Community', milestone: 'Milestone', talk: 'Talk', event: 'Event', paper: 'Paper', writing: 'Writing', award: 'Award', work: 'Work' };
+    const row = n => '<li><span class="gloss">' + n.label + '</span><span>' + n.text + '</span></li>';
+    document.querySelectorAll('ul.news[data-limit]').forEach(ul => {
+      ul.innerHTML = window.NEWS.slice(0, Number(ul.dataset.limit) || 4).map(row).join('');
+    });
+    // home: the latest few as cards, each with a small two-tone icon by kind
     document.querySelectorAll('ul.news-cards[data-limit]').forEach(ul => {
       ul.innerHTML = window.NEWS.slice(0, Number(ul.dataset.limit) || 4).map(n => {
         const k = ICON[n.kind] ? n.kind : 'paper';
@@ -156,12 +156,18 @@
           (n.more ? '<a class="arrow" href="' + n.more[0] + '">' + n.more[1] + ' <span aria-hidden="true">→</span></a>' : '') + '</li>';
       }).join('');
     });
+    // the archive: the same icon and tag as the home cards, then the full text
+    const richRow = n => {
+      const k = ICON[n.kind] ? n.kind : 'paper';
+      return '<li class="t-' + TINT[k] + '"><span class="nico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICON[k] + '</svg></span>' +
+        '<span class="n-meta"><span class="n-tag">' + (n.kind ? TAG[k] : 'News') + '</span><span class="gloss">' + n.label + '</span></span><span class="n-text">' + n.text + '</span></li>';
+    };
     const archive = document.querySelector('.news-archive');
     if (archive) {
       const years = [...new Set(window.NEWS.map(n => n.date.slice(0, 4)))];
       archive.innerHTML = years.map(y =>
         '<section class="section" aria-label="' + y + '"><header><span class="label">News</span><h2>' + y + '</h2></header>' +
-        '<div class="body"><ul class="news">' + window.NEWS.filter(n => n.date.startsWith(y)).map(row).join('') + '</ul></div></section>'
+        '<div class="body"><ul class="news news-rich">' + window.NEWS.filter(n => n.date.startsWith(y)).map(richRow).join('') + '</ul></div></section>'
       ).join('');
     }
   }
