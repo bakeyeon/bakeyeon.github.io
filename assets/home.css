@@ -172,6 +172,11 @@ body.home {
 .news-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .news-cards li { --tile: var(--t-mint); --fill: var(--f-mint); --ink-i: var(--i-mint); background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; padding: 22px 20px 20px; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
 .news-cards li:hover { transform: translateY(-3px) rotate(-.4deg); box-shadow: 0 10px 28px rgba(20, 40, 60, .08); }
+.news-cards li { position: relative; }
+.news-cards .stretch { position: absolute; inset: 0; border-radius: inherit; z-index: 0; }
+.news-cards .stretch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* links inside the card stay clickable on top of the card link */
+.news-cards p a, .news-cards .arrow { position: relative; z-index: 1; }
 .news-cards .t-lilac { --tile: var(--t-lilac); --fill: var(--f-lilac); --ink-i: var(--i-lilac); }
 .news-cards .t-peach { --tile: var(--t-peach); --fill: var(--f-peach); --ink-i: var(--i-peach); }
 .news-cards .t-sky   { --tile: var(--t-sky);   --fill: var(--f-sky);   --ink-i: var(--i-sky); }

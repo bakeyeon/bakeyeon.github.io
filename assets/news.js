@@ -1,7 +1,8 @@
 /* News, newest first. Add a new item at the TOP of this list; the home page shows the first four as cards,
    news.html shows everything grouped by year. `text` may contain links.
    Optional for the home cards: `kind` picks the icon and colour (community, milestone, talk, event, paper,
-   writing, award, work), `short` is a shorter card text, and `more` is a [href, label] link under it. */
+   writing, award, work), `short` is a shorter card text, and `more` is a [href, label] link under it, and `href` sets where a click on the card goes
+   (default: the `more` link, else the first link in the text). */
 window.NEWS = [
   { date: '2026-12', label: 'Dec 2026', kind: 'community', short: 'Joined the <a href="https://cohere.com/research/open-science">Cohere Labs Open Science Community</a>, a global community working on open AI research.', text: 'Joined the <a href="https://cohere.com/research/open-science">Cohere Labs Open Science Community</a>, a global community of researchers working on open AI research.' },
   { date: '2026-11', label: 'Nov 2026', kind: 'milestone', short: 'Awarded the MA in Linguistics by Göttingen. The thesis is now in the <a href="https://publications.goettingen-research-online.de/handle/2/182236">university library repository</a>.', text: 'Awarded the MA in Linguistics by Göttingen: thesis graded 1.0, final grade 1.4 (German scale, sehr gut). The thesis, <a href="https://publications.goettingen-research-online.de/handle/2/182236">Can the Use of Derivatives Affect Cognition?</a>, is now published in the Göttingen university library repository.' },

@@ -147,7 +147,11 @@
     document.querySelectorAll('ul.news-cards[data-limit]').forEach(ul => {
       ul.innerHTML = window.NEWS.slice(0, Number(ul.dataset.limit) || 4).map(n => {
         const k = ICON[n.kind] ? n.kind : 'paper';
-        return '<li class="t-' + TINT[k] + '"><span class="nico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg></span>' +
+        // the whole card opens the item's main link: `href`, else the `more` link, else the first link in the text
+        const body = n.short || n.text, first = body.match(/href="([^"]+)"/);
+        const go = n.href || (n.more && n.more[0]) || (first && first[1]);
+        const name = body.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
+        return '<li class="t-' + TINT[k] + '">' + (go ? '<a class="stretch" href="' + go + '" aria-label="' + name + '"></a>' : '') + '<span class="nico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg></span>' +
           '<p class="n-meta"><span class="n-tag">' + (n.kind ? TAG[k] : 'News') + '</span> ' + n.label + '</p><p>' + (n.short || n.text) + '</p>' +
           (n.more ? '<a class="arrow" href="' + n.more[0] + '">' + n.more[1] + ' <span aria-hidden="true">→</span></a>' : '') + '</li>';
       }).join('');
