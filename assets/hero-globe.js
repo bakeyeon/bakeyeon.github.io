@@ -144,6 +144,29 @@ const B = [GLOBE, UNROLL, MAP, ANALYSE, BACK], CYCLE = B.reduce((a, b) => a + b)
 const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 const clamp = p => Math.max(0, Math.min(1, p)), lerp = (a, b, e) => a + (b - a) * e;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// panels: one at a time they pop up at a fresh spot, stay a few seconds and fade, while the globe turns
+const PANELS = [...hero.querySelectorAll('.panel')];
+const offAt = new Map();
+function spawn() {
+  if (document.hidden || hero.classList.contains('analysing')) return;
+  const now = performance.now();
+  const free = PANELS.filter(p => p.offsetParent && !p.classList.contains('pop') && now - (offAt.get(p) || 0) > 900);
+  if (!free.length) return;
+  const p = free[Math.floor(Math.random() * free.length)];
+  const hw = hero.clientWidth, hh = hero.clientHeight, pw = p.offsetWidth, ph = p.offsetHeight, narrow = hw < 700;
+  // keep clear of the name in the bottom left
+  let x, y, tries = 0;
+  do {
+    x = Math.random() * Math.max(0, hw - pw - 16) + 8;
+    y = Math.random() * Math.max(0, hh * (narrow ? .5 : .78) - ph) + hh * .06;
+    tries++;
+  } while (!narrow && x < hw * .5 && y + ph > hh * .52 && tries < 12);
+  p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.right = 'auto';
+  p.classList.add('pop');
+  setTimeout(() => { p.classList.remove('pop'); offAt.set(p, performance.now()); }, 4200 + Math.random() * 2600);
+}
+if (reduce) PANELS.forEach(p => p.classList.add('pop'));
+else { spawn(); setTimeout(spawn, 500); setInterval(spawn, 1300); }
 const offset = 0;
 let running = false, seen = true;
 function phaseAt(u) { let s = 0; for (let i = 0; i < B.length; i++) { if (u < s + B[i]) return [i, (u - s) / B[i]]; s += B[i]; } return [0, 0]; }
