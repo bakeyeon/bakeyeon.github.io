@@ -45,6 +45,11 @@ Computational linguist working at the intersection of empirical linguistics and 
 
 ## Work experience
 
+### Computational Linguist: Independent Researcher (Dec 2026 – present, remote)
+- Independent research in computational linguistics, publishing under the Cohere Labs Community affiliation.
+- Member of the Cohere Labs Open Science Community (since Dec 2026) and the ACL (since Oct 2026).
+- Recent work: The Grue Divide (PANDORA @ EMNLP 2026, sole author) and an invited talk at APAC AI for Science DevFest 2026 (peer-reviewed; 40 of 100 submissions accepted).
+
 ### Freelance Linguistic Editor (Korean/English): DeepL SE, Language Data Team, Research (Nov 2024 – Dec 2026, remote)
 - Human-in-the-loop RLHF alignment: preference ranking, minimal-error editing and full rewriting to build gold-standard datasets for Korean LLM alignment. Formulated structural linguistic rationales and proposed new decision criteria for cross-lingual semantic ambiguity (KO–EN).
 - Part of DeepL Bridges Early Access; research on linguistic nuance featured in official platform launch materials, including work on modal-particle sentiment and emoji-mediated translation, and the survey platform built for the "Grue Divide" paper (poster, PANDORA workshop, EMNLP 2026).
