@@ -133,6 +133,12 @@ body.home {
 .about-text p { margin: 0 0 20px; font-size: 16px; line-height: 27px; }
 .stat-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .stat-cards li { background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; padding: 26px 18px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 6px 24px rgba(20, 40, 60, .05); }
+/* each card links to its project; the link covers the whole card */
+.stat-cards li { position: relative; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.stat-cards li:hover, .stat-cards li:focus-within { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 26px rgba(0, 0, 0, .08); }
+.stat-cards .stretch { position: absolute; inset: 0; border-radius: inherit; }
+.stat-cards .stretch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .stat-cards li { transition: none; } .stat-cards li:hover { transform: none; } }
 .stat-cards .ico { width: 44px; height: 44px; border-radius: 50%; background: var(--chip); color: var(--chip-ink); display: grid; place-items: center; margin-bottom: 14px; }
 .stat-cards svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .stat-cards b { font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -.02em; }
