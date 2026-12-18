@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Grue Divide, a case study · Kai Park</title>
+  <meta name="description" content="Case study of The Grue Divide (PANDORA @ EMNLP 2026): 9,534 trials from 1,159 participants on how Korean and English speakers see and feel the blue-green range, and what that means for AI alignment.">
+  <link rel="canonical" href="https://bakeyeon.github.io/grue-divide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Grue Divide, a case study · Kai Park">
+  <meta property="og:description" content="Seeing alike is not feeling alike: a case study of The Grue Divide, PANDORA @ EMNLP 2026.">
+  <meta property="og:url" content="https://bakeyeon.github.io/grue-divide.html">
+  <meta property="og:site_name" content="Kai Park">
+  <meta name="twitter:card" content="summary">
+  <meta name="author" content="Kai Park">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans+JP:wght@600&family=Noto+Sans+Thai:wght@600&family=Noto+Sans+SC:wght@600&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Arabic:wght@600&display=swap">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=64">
+  <style>
+    /* ---------- case study ---------- */
+    html { overflow-x: clip; }
+    .cs-kicker { font: 500 12px/18px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 var(--space-8); }
+    .cs-intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-40); align-items: center; padding: var(--space-64) 0 var(--space-40); }
+    .cs-intro h2 { margin: 0 0 var(--space-16); font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; }
+    .cs-intro p { margin: 0 0 var(--space-16); max-width: 46ch; font-size: 17px; line-height: 1.6; }
+    .cs-intro .venue { font: 500 13px/20px var(--font-mono); color: var(--ink-muted); }
+
+    /* the stimuli: blue to the other four cardinal colours, as the participants saw them */
+    .trial { margin: 0; padding: 22px 22px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-raised); }
+    .trial .bars { display: grid; gap: 10px; }
+    .trial .gbar { display: flex; height: 30px; border-radius: 6px; overflow: hidden; }
+    .trial .gbar span { flex: 1; }
+    .trial .gbar.big { height: 54px; }
+    .trial figcaption { margin-top: 14px; font: 400 12px/18px var(--font-mono); color: var(--ink-muted); }
+    .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 14px; font-size: 14px; }
+    .try input { width: 70px; padding: 6px 8px; font: 500 15px var(--font-mono); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+    .try button { padding: 7px 14px; font: 600 13px var(--font-sans); border: 0; border-radius: 999px; background: var(--ink); color: var(--surface); cursor: pointer; }
+    .try button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .try output { font: 500 13px/18px var(--font-mono); }
+
+    .chips { list-style: none; margin: 0 0 var(--space-40); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .chips li { padding: 18px 16px; border-radius: 16px; background: var(--ink); color: var(--surface); text-align: center; clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%); }
+    .chips small { display: block; font: 500 11px/16px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+    .chips b { display: block; margin-top: 4px; font-size: 16px; line-height: 22px; }
+
+    .roles { margin: 0; padding-left: 1.1em; max-width: 68ch; } .roles li { margin-bottom: 6px; }
+    .insight { margin: 0; max-width: 40ch; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.4; font-weight: 600; }
+    .insight + p { margin-top: var(--space-16); max-width: 62ch; }
+
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-40); counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 26px 0; border-top: 3px double var(--field-mint); counter-increment: step; }
+    .steps li::before { content: "0" counter(step); font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -.03em; color: #3cbf93; }
+    .steps h3 { margin: 0 0 6px; font-size: 16px; line-height: 22px; }
+    .steps p { margin: 0; font-size: 15px; line-height: 1.6; }
+
+    .message { margin: var(--space-40) calc(50% - 50vw) 0; padding: 64px var(--gutter); background: #4fcd9b; color: #fff; text-align: center; }
+    .message .cs-kicker { color: #e6fff4; }
+    .message blockquote { margin: 0 auto; max-width: 28ch; font-size: clamp(28px, 4vw, 46px); line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+    .message p { margin: 14px 0 0; font-size: 17px; font-weight: 600; opacity: .95; }
+
+    .limits { margin: 0; padding-left: 1.1em; max-width: 68ch; } .limits li { margin-bottom: 6px; }
+    .yt { position: relative; aspect-ratio: 16 / 9; margin: 0 0 var(--space-16); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #000; max-width: 760px; }
+    .yt button { all: unset; display: block; width: 100%; height: 100%; cursor: pointer; }
+    .yt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .yt-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%); }
+    .yt-play svg { width: 100%; height: 100%; } .yt-play path { fill: #212121; fill-opacity: .8; } .yt-play .tri { fill: #fff; fill-opacity: 1; }
+    .yt button:hover .yt-play path:not(.tri) { fill: #f00; fill-opacity: 1; }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .linkrow { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+
+    :root[data-theme="dark"] .steps li::before { color: #6fe0b5; }
+    :root[data-theme="dark"] .message { background: #1f6b52; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .steps li::before { color: #6fe0b5; }
+      :root:not([data-theme="light"]) .message { background: #1f6b52; }
+    }
+    @media (max-width: 760px) {
+      .cs-intro { grid-template-columns: 1fr; padding-top: var(--space-40); }
+      .chips { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .steps li { grid-template-columns: 58px 1fr; } .steps li::before { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="mark" href="index.html" aria-label="Kai Park, home">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/></svg>
+    </a>
+    <button class="theme-btn" type="button" aria-label="Toggle light and dark theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg>
+    </button>
+  </header>
+
+  <section class="page-head">
+    <div class="sky"></div>
+    <nav class="mini-nav" aria-label="Sections"><svg viewBox="0 0 380 200" data-current="research"></svg></nav>
+    <h1 class="title">The Grue Divide</h1>
+  </section>
+
+  <main class="content">
+    <div class="cs-intro">
+      <div>
+        <p class="cs-kicker">Case study · Research</p>
+        <h2>Seeing alike is not feeling alike</h2>
+        <p>Do Korean speakers see the blue-green range differently, and do these colours feel different to them? I built an online experiment to find out. The data suggest that two groups can be equally accurate about a colour and still not feel the same about it.</p>
+        <p class="venue">Poster · PANDORA @ EMNLP 2026 · Sole author</p>
+      </div>
+      <figure class="trial">
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="try">
+          <label for="guess">How many blocks in the top bar?</label>
+          <input id="guess" type="number" min="1" max="40" inputmode="numeric">
+          <button type="button" id="check">Check</button>
+          <button type="button" class="ghost" id="again">New bar</button>
+          <output id="result" aria-live="polite"></output>
+        </div>
+        <figcaption>The task: count the blocks in a gradient from blue to one of the other cardinal colours. Colours as in the study.</figcaption>
+      </figure>
+    </div>
+
+    <ul class="chips">
+      <li><small>Venue</small><b>PANDORA @ EMNLP</b></li>
+      <li><small>Role</small><b>Sole author</b></li>
+      <li><small>Timeline</small><b>2025 – 2026</b></li>
+      <li><small>Scale</small><b>9,534 trials</b></li>
+    </ul>
+
+    <section class="section" aria-labelledby="h-q">
+      <header><span class="sw" style="background:var(--field-mint)"></span><span class="label">Description</span><h2 id="h-q">The question</h2></header>
+      <div class="body">
+        <p>Korean builds its whole blue-green range from one root, <i>pureuda</i> (푸르다), which English splits into "blue" and "green". Linguists call such a range <b>grue</b>. Research on Russian blues suggests that how a language divides colour can change how fast its speakers tell shades apart.</p>
+        <p>This study asks two questions. Do Korean speakers count the steps of the grue range more accurately than English speakers? And beyond accuracy, do the colours carry the same feeling, measured in Sentiment, Formality and Friendliness?</p>
+        <p>The second question matters for AI. A language model can name a colour correctly and still miss what it means to the people who use it.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-role">
+      <header><span class="sw" style="background:var(--field-peach)"></span><span class="label">My role</span><h2 id="h-role">What I did</h2></header>
+      <div class="body">
+        <ul class="roles">
+          <li>Sole author: research question, study design, analysis and writing.</li>
+          <li>Built and deployed the web experiment, a gamified block-counting task followed by word association (<a href="https://github.com/bakeyeon/colorfish_public">source on GitHub</a>).</li>
+          <li>Ran the study online for five weeks, 16 Sep – 19 Oct 2025.</li>
+          <li>Modelled accuracy with regression models that control for age, gradient and media habits, and tested equivalence between cohorts (TOST).</li>
+          <li>Proposed the Sentiment–Formality–Friendliness (SFF) framework to place the words people chose in a shared space.</li>
+          <li>Released the dataset with a model card and datasheet, and presented the poster and an eight-minute talk.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-insight">
+      <header><span class="sw" style="background:var(--field-lilac)"></span><span class="label">Key insight</span><h2 id="h-insight">Accuracy and feeling come apart</h2></header>
+      <div class="body">
+        <p class="insight">People can see a colour alike and still feel it differently.</p>
+        <p>The Australian cohort was as accurate as the Korean one. In SFF space, though, it sat with the US and UK cohorts, not with Korea. If this holds up, a model tuned only for accuracy would miss the cultural meaning of a colour.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-process">
+      <header><span class="sw" style="background:var(--field-sky)"></span><span class="label">Process</span><h2 id="h-process">From question to finding</h2></header>
+      <div class="body">
+        <ol class="steps">
+          <li><div><h3>Design a task for a derived range</h3><p>Russian has two separate words for blues, so earlier studies compared a few fixed swatches. Korean derives its range from one root, so I used a continuous gradient cut into 8 to 30 blocks, at three levels of difficulty and in random order.</p></div></li>
+          <li><div><h3>Add feeling to the same session</h3><p>Right after counting, each participant saw a scene in the target colour and wrote the words it brought to mind. An LLM then scored those words for Sentiment, Formality and Friendliness.</p></div></li>
+          <li><div><h3>Collect at scale</h3><p>About 2,200 people took part from Korea, the US, the UK and Australia. After cleaning, 1,159 participants and 9,534 trials went into the analysis.</p></div></li>
+          <li><div><h3>Read the two signals together</h3><p>The Korean cohort was more accurate than the US (p = .039) and UK (p = .028) cohorts, most of all at grue transitions. Australia matched Korea (equivalence, p = .003) yet felt the colours like the other English-speaking cohorts.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-ev">
+      <header><span class="sw" style="background:var(--field-yellow)"></span><span class="label">Evidence</span><h2 id="h-ev">Two figures</h2></header>
+      <div class="body">
+        <div class="fig-pair"><figure class="fig"><div class="crop" style="aspect-ratio: 856 / 281"><img src="assets/img/grue-accuracy.png" width="856" height="609" loading="lazy" alt="Accuracy gap from Korea, adjusted GLM coefficients with 95% confidence intervals: Australia sits on zero (p = .973), the UK (p = .028) and US (p = .039) are less accurate than Korea."></div><figcaption class="gloss">1 · They see alike: Australia's accuracy is indistinguishable from Korea's once age, gradient and media habits are controlled.</figcaption></figure><figure class="fig"><img src="assets/img/grue-sff-distance.png" width="856" height="279" loading="lazy" alt="Distance in SFF space from Australia to Korea, the US and the UK for blue, green and teal: for every color the nearest cohort is English-speaking, never Korea."><figcaption class="gloss">2 · They feel apart: in Sentiment–Formality–Friendliness space, Australia's nearest neighbour is always English-speaking, never Korea.</figcaption></figure></div>
+      </div>
+    </section>
+
+    <div class="message">
+      <p class="cs-kicker">Key message</p>
+      <blockquote>Seeing alike is not feeling alike.</blockquote>
+      <p lang="ko">같은 색을 봐도, 같은 기분은 아니다.</p>
+    </div>
+
+    <section class="section" aria-labelledby="h-lim">
+      <header><span class="sw" style="background:var(--field-pink)"></span><span class="label">Limits</span><h2 id="h-lim">What it does not show</h2></header>
+      <div class="body">
+        <ul class="limits">
+          <li>The study is exploratory and correlational. It suggests patterns for confirmatory work to test and does not establish causes.</li>
+          <li>The Australia comparison rests on a small sample (132 trials), so it is an illustrative case, not a settled result.</li>
+          <li>SFF scores come from an LLM and still need validation against human ratings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-more">
+      <header><span class="sw" style="background:var(--field-aqua)"></span><span class="label">Watch &amp; read</span><h2 id="h-more">The paper in eight minutes</h2></header>
+      <div class="body">
+        <div class="yt" data-id="bOZgka83TMA" data-title="The Grue Divide, the paper in eight minutes"><button type="button" aria-label="Play: The Grue Divide, 8 minutes"><img src="https://i.ytimg.com/vi/bOZgka83TMA/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z"/><path class="tri" d="M27 34l18-10-18-10z"/></svg></span></button></div>
+        <ul class="linkrow">
+          <li><a href="https://aclanthology.org/2026.pandora-1.2/">Paper (ACL Anthology) →</a></li>
+          <li><a href="https://bakeyeon.github.io/colorfish/">Project page: survey, poster, FAQ →</a></li>
+          <li><a href="https://osf.io/xub35/">Dataset, model card &amp; datasheet (OSF) →</a></li>
+          <li><a href="https://doi.org/10.48448/9c8n-zd62">Poster on Underline →</a></li>
+          <li><a href="https://medium.com/@kaiwritesornot/how-to-write-a-good-paper-43c475f277d1">Behind the paper (Medium) →</a></li>
+          <li><a href="research.html#p-grue-divide">All research →</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span class="gloss">Kai Park</span>
+    <span class="links">
+      <a class="cv-foot" href="cv/Kai_Park_CV_public.pdf" download="Kai_Park_CV.pdf">Download CV ↓</a>
+      <a href="cv/Kai_Park_CV_ATS.docx" download="Kai_Park_CV_ATS.docx" title="Plain Word version for applicant tracking systems">CV for ATS (.docx) ↓</a>
+      <a href="#email" data-mail="a2FpLmh5ZXllb24ucGFya0BnbWFpbC5jb20=">Email</a>
+      <a href="https://www.linkedin.com/in/bakeyeon/">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=CzCE0C0AAAAJ">Google Scholar</a>
+      <a href="https://orcid.org/0000-0002-2854-0127">ORCID</a>
+      <a href="https://github.com/bakeyeon">GitHub</a>
+    </span>
+  </footer>
+  <script>
+    // The four gradients of the study (blue to the other cardinal colours), drawn as counted blocks; the top one is a mini trial
+    (() => {
+      const PAIRS = [['#0038a8', '#ffffff'], ['#0038a8', '#191970'], ['#0038a8', '#008b8b'], ['#0038a8', '#8a2be2']];
+      const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+      const bar = ([from, to], n, cls) => {
+        const a = hex(from), b = hex(to);
+        return '<div class="gbar' + (cls ? ' ' + cls : '') + '">' + Array.from({ length: n }, (_, i) => '<span style="background:' + mix(a, b, n > 1 ? i / (n - 1) : 0) + '"></span>').join('') + '</div>';
+      };
+      const box = document.getElementById('bars'), guess = document.getElementById('guess'), out = document.getElementById('result');
+      let n = 0;
+      const draw = () => {
+        const p = PAIRS[Math.floor(Math.random() * PAIRS.length)];
+        n = 12 + Math.floor(Math.random() * 13);
+        box.innerHTML = bar(p, n, 'big') + PAIRS.filter((q) => q !== p).map((q, k) => bar(q, [9, 16, 22][k])).join('');
+        guess.value = ''; out.textContent = '';
+      };
+      document.getElementById('check').addEventListener('click', () => {
+        const g = Number(guess.value);
+        if (!g) { out.textContent = 'Type a number first.'; return; }
+        const err = Math.abs(n - g) / n;
+        out.textContent = (g === n ? 'Exactly ' + n + '!' : 'It was ' + n + '. Off by ' + Math.round(err * 100) + '%.');
+      });
+      guess.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('check').click(); });
+      document.getElementById('again').addEventListener('click', draw);
+      draw();
+    })();
+    // Click-to-play: the YouTube player loads only when a visitor presses play.
+    document.querySelectorAll('.yt').forEach((box) => {
+      box.querySelector('button').addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.id + '?autoplay=1';
+        f.title = box.dataset.title;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(f);
+      }, { once: true });
+    });
+  </script>
+  <script src="assets/main.js?v=42"></script>
+  <script src="assets/land-dots.js?v=1"></script>
+  <script src="assets/page-scene.js?v=3"></script>
+</body>
+</html>

@@ -14,6 +14,7 @@
     certificates: { front: 75 },    // Asia
     talks: { map: true }, talk: { map: true },
     news: { front: -60 },           // the Americas
+    'grue-divide': { front: 140 },  // Korea and Australia, the two cohorts of the case
   };
   const scene = SCENES[page] || { front: 150 };
 
