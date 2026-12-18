@@ -63,14 +63,21 @@ body.home {
 .panels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .panel { position: absolute; margin: 0; padding: 10px 12px 8px; border: 1px solid var(--panel-line); border-radius: 10px; background: var(--panel-bg);
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); box-shadow: var(--panel-glow);
-  opacity: var(--rest, .14); transform: translateY(10px) scale(.98); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
-.ghero.analysing .panel { opacity: var(--on, .9); transform: none; }
+  opacity: var(--rest, .42); transform: translateY(10px) scale(.98); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s);
+  /* the panels wander about the whole time the globe spins, each on its own slow loop */
+  animation: g-drift var(--t, 24s) ease-in-out var(--ad, 0s) infinite alternate; }
+@keyframes g-drift {
+  0%   { translate: 0 0; }
+  30%  { translate: var(--dx) calc(var(--dy) * -.6); }
+  65%  { translate: calc(var(--dx) * -.6) var(--dy); }
+  100% { translate: calc(var(--dx) * .35) calc(var(--dy) * -.4); }
+}
+.ghero.analysing .panel { opacity: var(--on, .92); transform: none; }
 .panel h3 { margin: 0 0 6px; font: 500 10px/13px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--neon); text-shadow: var(--glow); }
 .panel svg { display: block; width: 100%; height: auto; overflow: visible; }
 .panel svg .grid { stroke: var(--grid); stroke-width: 1; }
 .panel svg .tick { font: 400 8.5px var(--font-mono); fill: var(--text-lo); }
-.panel svg .ln { fill: none; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 3px currentColor); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease; transition-delay: calc(var(--d, 0s) + .3s); }
-.ghero.analysing .panel svg .ln { stroke-dashoffset: 0; }
+.panel svg .ln { fill: none; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 0 3px currentColor); }
 .panel svg .pt { filter: drop-shadow(0 0 3px currentColor); }
 .ipa table { border-collapse: collapse; font-family: "Noto Sans", "Doulos SIL", "Charis SIL", serif; }
 .ipa th { font: 500 7px/10px var(--font-mono); letter-spacing: .04em; color: var(--text-lo); padding: 2px 3px; text-align: center; white-space: nowrap; }
@@ -78,13 +85,13 @@ body.home {
 .ipa td { border: 1px solid var(--grid); padding: 2px 4px; min-width: 26px; text-align: center; font-size: 12px; line-height: 16px; color: var(--ipa); text-shadow: var(--glow); white-space: nowrap; }
 .ipa .tabs { display: flex; gap: 14px; margin-bottom: 6px; font: 500 9.5px/12px var(--font-mono); letter-spacing: .1em; color: var(--text-lo); }
 .ipa .tabs b { color: var(--neon); font-weight: 500; border-bottom: 1px solid var(--s2); padding-bottom: 2px; text-shadow: var(--glow); }
-.p-ipa  { right: 2%;  top: 13%; width: auto; max-width: 44vw; overflow: hidden; --d: .1s; }
-.p-ssim { left: 33%;  top: 12%; width: min(300px, 26vw); --d: .45s; }
-.p-qq   { left: 49%;  top: 40%; width: min(180px, 16vw); --d: .8s; }
-.p-gap  { left: 64%;  top: 51%; width: min(250px, 22vw); --d: 1.1s; }
-.p-pe   { left: 24%;  top: 52%; width: min(320px, 27vw); --d: 1.4s; --rest: .08; --on: .7; }
-.p-sff  { right: 3%;  top: 64%; width: min(210px, 18vw); --d: 1.7s; }
-.p-heat { left: 46%;  top: 68%; width: min(170px, 15vw); --d: 2s; }
+.p-ipa  { right: 2%;  top: 13%; width: auto; max-width: 44vw; overflow: hidden; --d: .1s; --dx: -70px; --dy: 30px; --t: 27s; --ad: -4s; }
+.p-ssim { left: 33%;  top: 12%; width: min(300px, 26vw); --d: .45s; --dx: 110px; --dy: 40px; --t: 21s; --ad: -9s; }
+.p-qq   { left: 49%;  top: 40%; width: min(180px, 16vw); --d: .8s; --dx: -120px; --dy: -50px; --t: 18s; --ad: -2s; }
+.p-gap  { left: 64%;  top: 51%; width: min(250px, 22vw); --d: 1.1s; --dx: 90px; --dy: -60px; --t: 23s; --ad: -13s; }
+.p-pe   { left: 24%;  top: 52%; width: min(320px, 27vw); --d: 1.4s; --rest: .26; --on: .7; --dx: 130px; --dy: -30px; --t: 26s; --ad: -6s; }
+.p-sff  { right: 3%;  top: 64%; width: min(210px, 18vw); --d: 1.7s; --dx: -100px; --dy: -45px; --t: 20s; --ad: -11s; }
+.p-heat { left: 46%;  top: 68%; width: min(170px, 15vw); --d: 2s; --dx: 80px; --dy: -70px; --t: 19s; --ad: -15s; }
 
 .g-inner { position: relative; z-index: 3; height: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: flex-end; pointer-events: none; }
 .g-copy { padding-bottom: clamp(36px, 7vh, 64px); text-shadow: var(--copy-shadow); }
@@ -101,9 +108,10 @@ body.home {
 @media (max-width: 820px) {
   .p-ssim, .p-qq, .p-pe, .p-heat { display: none; }
   .p-ipa { width: 86vw; } .p-gap { left: 40%; width: 52vw; } .p-sff { width: 40vw; }
+  .panel { --rest: .3; --dx: 24px; --dy: 14px; }
   .ghero .xmas-town.globe { right: var(--gutter); bottom: auto; top: 76px; width: min(30vw, 130px); }
 }
-@media (prefers-reduced-motion: reduce) { .panel, .panel svg .ln { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; animation: none; } }
 
 /* ---------- shared bits for the bands below ---------- */
 .alt { background: var(--page-alt); }
@@ -138,7 +146,7 @@ body.home {
 @media (max-width: 820px) {
   .about-band { grid-template-columns: 1fr; gap: 32px; }
   .stat-cards { gap: 10px; } .stat-cards li { padding: 18px 10px 16px; } .stat-cards b { font-size: 26px; line-height: 30px; }
-  .stat-cards small { display: none; }
+  .stat-cards small:not(.keep) { display: none; }
 }
 
 /* ---------- keyword band ---------- */
