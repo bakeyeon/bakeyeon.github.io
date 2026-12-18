@@ -146,11 +146,14 @@ img, svg { display: block; max-width: 100%; }
 .intro.about { padding-top: 0; }
 .alias { display: block; margin-top: var(--space-4); }
 .avatar { display: block; width: 128px; height: 128px; border-radius: var(--radius-full); object-fit: cover; margin-bottom: var(--space-16); box-shadow: 0 0 0 1px var(--line); }
-.avatar-wrap { position: relative; display: block; width: 128px; height: 128px; margin-bottom: var(--space-16); }
-.avatar-wrap .avatar { margin-bottom: 0; }
-.avatar-logo { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--radius-full); opacity: 0; transform: scale(.92); transition: opacity .35s ease, transform .35s ease; pointer-events: none; }
-.avatar-wrap:hover .avatar-logo { opacity: 1; transform: scale(1); }
-@media (prefers-reduced-motion: reduce) { .avatar-logo { transition: none; transform: none; } }
+.avatar-wrap { position: relative; display: block; width: 128px; height: 128px; margin-bottom: var(--space-16); perspective: 600px; border-radius: var(--radius-full); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.avatar-coin { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.avatar-face { position: absolute; inset: 0; display: block; border-radius: var(--radius-full); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.avatar-face .avatar { margin-bottom: 0; }
+.avatar-logo { width: 100%; height: 100%; transform: rotateY(180deg); }
+@media (hover: hover) { .avatar-wrap:hover .avatar-coin { transform: rotateY(180deg); } }
+.avatar-wrap.is-flipped .avatar-coin { transform: rotateY(540deg); }
+@media (prefers-reduced-motion: reduce) { .avatar-coin { transition: none; } }
 .news { list-style: none; margin: 0; padding: 0; }
 .news li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-16); padding: var(--space-16) 0; border-top: 1px solid var(--line); }
 .news li:first-child { border-top: 0; padding-top: 0; }

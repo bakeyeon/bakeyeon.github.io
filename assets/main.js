@@ -827,3 +827,17 @@
     });
   })();
 })();
+
+/* About avatar: tap, click or press Enter to flip it like a coin to the KAI logo */
+(() => {
+  const coin = document.querySelector('.avatar-wrap');
+  if (!coin) return;
+  const flip = () => {
+    const on = coin.classList.toggle('is-flipped');
+    coin.setAttribute('aria-pressed', String(on));
+  };
+  coin.addEventListener('click', flip);
+  coin.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+  });
+})();
