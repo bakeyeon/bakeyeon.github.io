@@ -18,11 +18,12 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://bakeyeon.github.io/#person", "name": "Kai Park", "alternateName": ["Hyeyeon Park", "Kai Hyeyeon Park"], "url": "https://bakeyeon.github.io/", "image": "https://bakeyeon.github.io/assets/img/kai-park.jpg", "jobTitle": "Computational Linguist", "description": "Computational linguist working on language, cognition and LLM alignment: quantifying pragmatic, emotional and cultural nuance to evaluate where model language departs from human language.", "knowsAbout": ["Computational linguistics", "Pragmatics", "Linguistic relativity", "Color cognition", "Morphological derivation", "LLM alignment", "RLHF annotation", "Cross-lingual sentiment", "Korean linguistics", "German modal particles"], "knowsLanguage": ["ko", "en", "de"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Georg-August-Universität Göttingen"}, {"@type": "CollegeOrUniversity", "name": "Pusan National University"}], "homeLocation": {"@type": "Country", "name": "Germany"}, "email": "mailto:kai.hyeyeon.park@gmail.com", "subjectOf": [{"@type": "DigitalDocument", "name": "Kai Park CV (PDF)", "url": "https://bakeyeon.github.io/cv/Kai_Park_CV_public.pdf", "encodingFormat": "application/pdf"}, {"@type": "DigitalDocument", "name": "Kai Park CV (Word, for applicant tracking systems)", "url": "https://bakeyeon.github.io/cv/Kai_Park_CV_ATS.docx", "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}, {"@type": "DigitalDocument", "name": "Kai Park CV (full text)", "url": "https://bakeyeon.github.io/llms-full.txt", "encodingFormat": "text/plain"}], "sameAs": ["https://www.linkedin.com/in/bakeyeon/", "https://scholar.google.com/citations?user=CzCE0C0AAAAJ", "https://orcid.org/0000-0002-2854-0127", "https://github.com/bakeyeon"]}, {"@type": "WebSite", "url": "https://bakeyeon.github.io/", "name": "Kai Park", "author": {"@id": "https://bakeyeon.github.io/#person"}}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans:wght@400;500&family=Noto+Sans+JP:wght@600&family=Noto+Sans+Thai:wght@600&family=Noto+Sans+SC:wght@600&family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Arabic:wght@600&display=swap">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css?v=62">
+  <link rel="stylesheet" href="assets/home.css?v=2">
 </head>
-<body>
+<body class="home">
   <header class="bar">
     <a class="mark" href="index.html" aria-label="Kai Park, home">
       <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/></svg>
@@ -31,17 +32,24 @@
     </button>
   </header>
 
-  <div class="hero-track">
-    <section class="hero" aria-label="Kai Park">
-      <div class="sky"></div>
-      <div class="bands" aria-hidden="true"></div>
-      <div class="wash" aria-hidden="true"></div>
-      <nav class="constellation" aria-label="Sections">
-        <svg viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMax meet"></svg>
-      </nav>
-      <p class="role">Computational Linguist<br>Language, Cognition &amp; LLM Alignment</p>
-      <div class="nameplate">
-        <h1 class="name">Kai Park</h1>
+  <section class="hero ghero" aria-label="Kai Park">
+    <div class="gsky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="w"></i></div>
+    <canvas class="g-canvas" aria-hidden="true"></canvas>
+    <!-- decorative: the shapes echo the figures on the research page, not the data -->
+    <div class="panels" aria-hidden="true">
+      <figure class="panel ipa p-ipa"><div class="tabs"><b>CONSONANTS</b><span>VOWELS</span><span>BETWEEN TWO VOWELS</span></div><table class="g-ipa"></table></figure>
+      <figure class="panel p-ssim"><h3>Self-similarity · light verbs</h3><svg class="g-ssim" viewBox="0 0 280 130"></svg></figure>
+      <figure class="panel p-qq"><h3>Q–Q</h3><svg class="g-qq" viewBox="0 0 160 120"></svg></figure>
+      <figure class="panel p-gap"><h3>Accuracy gap vs. Korea</h3><svg class="g-gap" viewBox="0 0 230 100"></svg></figure>
+      <figure class="panel p-pe"><h3>Particles ↔ emoji</h3><svg class="g-pe" viewBox="0 0 300 120"></svg></figure>
+      <figure class="panel p-sff"><h3>SFF space</h3><svg class="g-sff" viewBox="0 0 190 120"></svg></figure>
+      <figure class="panel p-heat"><h3>Rater agreement</h3><svg class="g-heat" viewBox="0 0 150 120"></svg></figure>
+    </div>
+    <div class="g-inner">
+      <div class="g-copy">
+        <p class="g-role">Computational Linguist<br>Language, Cognition &amp; LLM Alignment</p>
+        <div class="g-row">
+          <h1 class="g-name">Kai Park</h1>
         <nav class="hero-links" aria-label="Profiles">
           <a href="https://www.linkedin.com/in/bakeyeon/" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="li-mask"><rect width="24" height="24" rx="4" fill="#fff"/><rect x="5" y="9.5" width="3" height="9" fill="#000"/><circle cx="6.5" cy="6.3" r="1.8" fill="#000"/><path d="M10.5 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.5 3.1 3.9v5.3h-3v-4.7c0-1.1-.3-1.9-1.3-1.9-1.1 0-1.7.8-1.7 2v4.6h-3z" fill="#000"/></mask></defs><rect width="24" height="24" rx="4" fill="currentColor" mask="url(#li-mask)"/></svg>
@@ -49,23 +57,33 @@
           <a href="https://scholar.google.com/citations?user=CzCE0C0AAAAJ" aria-label="Google Scholar">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5 0.8 9.6 12 16.7l8.2-5.2v5.7h2.2V9.6z"/><path fill="currentColor" d="M5.4 13.6v3.6C7.1 19.3 9.4 20.5 12 20.5s4.9-1.2 6.6-3.3v-3.6L12 17.8z"/></svg>
           </a>
+          <a class="cv-link" href="cv/Kai_Park_CV_public.pdf" download="Kai_Park_CV.pdf" aria-label="Download CV (PDF)"><span class="cv-ring">CV</span></a>
         </nav>
+        </div>
       </div>
-      <span class="scroll-hint" aria-hidden="true"></span>
-    </section>
-  </div>
-
-  <section class="intro">
-    <p class="lead">Quantifying the nuance in how speakers mean more than they say, so language models can learn to follow.</p>
+    </div>
   </section>
 
-  <section class="intro about" id="about" aria-labelledby="h-about">
-    <div class="section">
-      <header><span class="avatar-wrap" role="button" tabindex="0" aria-pressed="false" aria-label="Flip the portrait to show the KAI logo"><span class="avatar-coin"><span class="avatar-face"><picture><source srcset="assets/img/kai-park.webp" type="image/webp"><img class="avatar" src="assets/img/kai-park.jpg" width="480" height="480" alt="Portrait of Kai Park" loading="lazy" decoding="async"></picture></span><img class="avatar-face avatar-logo" src="assets/favicon.svg?v=2" width="128" height="128" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span><span class="label">About</span><h2 id="h-about">Kai Park</h2><span class="gloss alias">(Hyeyeon Park)</span></header>
-      <div class="body">
-        <p>Computational linguist working at the intersection of empirical linguistics and language model evaluation. I study the cognitive mechanisms behind how humans process and represent language, using corpus-based quantitative analysis and controlled experiments to test how linguistic structure interacts with cognitive constraints.</p>
-        <p>My current work applies these findings to language model evaluation and socio-affective alignment. I turn pragmatic, emotional and cultural nuance into measurable signals that show where model behavior aligns with human language and where it diverges. I own projects end to end, from experimental design to publication, and sharpen them through supervisors, colloquia and peer review.</p>
-        <p>Working across Korean, English and German gives me a fast start for pilot studies. The longer aim is scalable alignment methods that hold across linguistic structures, not just within one language.</p>
+  <section class="alt" id="about" aria-labelledby="h-about">
+    <div class="band">
+      <p class="home-lead">Quantifying the nuance in how speakers mean more than they say, so language models can learn to follow.</p>
+      <div class="about-band">
+        <div class="about-text">
+          <div class="who"><span class="avatar-wrap" role="button" tabindex="0" aria-pressed="false" aria-label="Flip the portrait to show the KAI logo"><span class="avatar-coin"><span class="avatar-face"><picture><source srcset="assets/img/kai-park.webp" type="image/webp"><img class="avatar" src="assets/img/kai-park.jpg" width="480" height="480" alt="Portrait of Kai Park" loading="lazy" decoding="async"></picture></span><img class="avatar-face avatar-logo" src="assets/favicon.svg?v=2" width="128" height="128" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span><div><span class="label">About</span><h2 id="h-about">Kai Park</h2><span class="gloss alias">(Hyeyeon Park)</span></div></div>
+          <p>Computational linguist working at the intersection of empirical linguistics and language model evaluation. I study the cognitive mechanisms behind how humans process and represent language, using corpus-based quantitative analysis and controlled experiments to test how linguistic structure interacts with cognitive constraints.</p>
+        </div>
+        <ul class="stat-cards" aria-label="In numbers">
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.3 2.3 3.6 5.2"/></svg></span><b>1,159</b><span class="what">Participants</span><small>Color Fish experiment, of about 2,200 recruited</small></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16 9.5 5 9.5-5"/></svg></span><b>9,534</b><span class="what">Trials analysed</span><small>The Grue Divide, PANDORA @ EMNLP 2026</small></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><b>~300</b><span class="what">Attendees, 14+ countries</span><small>APAC AI for Science DevFest 2026 talk</small></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><b>3</b><span class="what">Working languages</span><small>Korean · English · German</small></li>
+        </ul>
+      </div>
+      <details class="more-about">
+        <summary>More about me</summary>
+        <div class="more-body">
+          <p>My current work applies these findings to language model evaluation and socio-affective alignment. I turn pragmatic, emotional and cultural nuance into measurable signals that show where model behavior aligns with human language and where it diverges. I own projects end to end, from experimental design to publication, and sharpen them through supervisors, colloquia and peer review.</p>
+          <p>Working across Korean, English and German gives me a fast start for pilot studies. The longer aim is scalable alignment methods that hold across linguistic structures, not just within one language.</p>
         <dl class="csw">
           <dt>Interests</dt><dd>LLM alignment strategy and rigor, natural language processing</dd>
           <dt>Ongoing</dt><dd>Linguistic alignment, approached from several angles: where model language departs from how people actually use it.</dd>
@@ -76,29 +94,51 @@
           <dt>Availability</dt><dd>From January 2027, for full-time research roles in industry or academia, and for PhD positions</dd>
         </dl>
         <ul class="profiles"><li><a href="https://scholar.google.com/citations?user=CzCE0C0AAAAJ">Google Scholar</a></li><li><a href="https://www.linkedin.com/in/bakeyeon/">LinkedIn</a></li><li><a href="https://orcid.org/0000-0002-2854-0127">ORCID</a></li><li><a href="https://github.com/bakeyeon">GitHub</a></li><li><a href="#email" data-mail="a2FpLmh5ZXllb24ucGFya0BnbWFpbC5jb20=">Email</a></li></ul>
-        <h3>Recent work (sole-authored)</h3>
-        <ul class="bul">
-          <li><a href="https://aclanthology.org/2026.pandora-1.2/">The Grue Divide: When Cognitive Accuracy Doesn't Predict Affective Alignment</a>. PANDORA Workshop @ EMNLP 2026.</li>
-          <li><a href="https://github.com/bakeyeon/light-verbs-heavy-meaning">Light Verbs, Heavy Meaning?</a> Informativity, frequency and the morpho-syntactic interface of Korean simplex verbs and light verb constructions. Working paper, 2026.</li>
-          <li>A research series on cross-lingual emotion terms and emoji as a cue for preserving nuance in translation (2023–24): <a href="https://doi.org/10.5281/zenodo.24326143">Modalpartikeln: Can Sentiments Survive Translation with Emojis?</a> and <a href="https://doi.org/10.5281/zenodo.24326464">How Much Sentiment Can Be Carried by Modal Particles?</a> (papers and code on Zenodo). Featured on the <a href="https://www.deepl.com/en/blog/connecting-insights-deepl-bridges">DeepL Blog</a> (2025) and written up as <a href="https://medium.com/gopenai/can-we-translate-our-sentiments-140c55822ead">Can We Translate Our Sentiments?</a> (GoPenAI on Medium, 2026).</li>
-        </ul>
-        <p><a href="research.html">All research →</a></p>
-        <p>I enjoy thinking these questions through with others. If any of this overlaps with your work, I'd be glad to talk.</p>
-      </div>
+          <p>I enjoy thinking these questions through with others. If any of this overlaps with your work, I'd be glad to talk.</p>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section class="intro about" id="recent" aria-labelledby="h-recent">
-    <div class="section">
-      <header><span class="label">Recent</span><h2 id="h-recent">News</h2></header>
-      <div class="body">
-        <ul class="news" data-limit="4">
-          <li><span class="gloss">Dec 2026</span><span>Joined the <a href="https://cohere.com/research/open-science">Cohere Labs Open Science Community</a>, a global community of researchers working on open AI research.</span></li>
-          <li><span class="gloss">Nov – Dec 2026</span><span>Attended the <a href="https://frontierresearchclub.de/">Frontier Research Club</a> series "Beyond the Bench: Engineering Autonomous AI Research Loops" in Munich (9 Nov) and Zurich (3 Dec), hosted by Digital Schooling and Google Cloud. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535752527959650304/">Official recap →</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7535946748813438976/">My notes →</a></span></li>
-          <li><span class="gloss">Oct 2026</span><span><a href="https://aclanthology.org/2026.pandora-1.2/">The Grue Divide</a> presented as a poster at PANDORA @ EMNLP 2026.</span></li>
-          <li><span class="gloss">Sep 2026</span><span>Submitted MA thesis (11 Sep) on morphological derivation and the Korean blue-green spectrum, Göttingen.</span></li>
-        </ul>
-        <p><a href="news.html">All news →</a></p>
+  <section class="keys" aria-labelledby="h-keys">
+    <h2 id="h-keys">What I work on</h2>
+    <div class="marquee"><ul class="track">
+      <li>Modal particles</li><li>Colour terms</li><li>Linguistic relativity</li><li>Sentiment · formality · friendliness</li><li>LLM alignment</li><li>Evaluation rubrics</li><li>Korean · German · English</li><li>Experiment platforms</li>
+      <li aria-hidden="true">Modal particles</li><li aria-hidden="true">Colour terms</li><li aria-hidden="true">Linguistic relativity</li><li aria-hidden="true">Sentiment · formality · friendliness</li><li aria-hidden="true">LLM alignment</li><li aria-hidden="true">Evaluation rubrics</li><li aria-hidden="true">Korean · German · English</li><li aria-hidden="true">Experiment platforms</li>
+    </ul></div>
+  </section>
+
+  <section class="alt" id="recent" aria-labelledby="h-recent">
+    <div class="band">
+      <div class="sec-head"><h2 id="h-recent">News</h2><a class="arrow" href="news.html">All news <span aria-hidden="true">→</span></a></div>
+      <!-- filled from assets/news.js -->
+      <ul class="news-cards" data-limit="4"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pubs">
+    <div class="band">
+      <div class="sec-head"><h2 id="h-pubs">Recent Publications</h2><a class="arrow" href="research.html">All research <span aria-hidden="true">→</span></a></div>
+      <ol class="pub-rows">
+        <li><span class="yr">2026</span><div><a class="pt" href="https://aclanthology.org/2026.pandora-1.2/">The Grue Divide: When Cognitive Accuracy Doesn't Predict Affective Alignment</a><p class="au"><b>Kai Park</b></p><p class="ve">PANDORA Workshop @ EMNLP 2026 · poster</p></div><span class="kind">Paper</span></li>
+        <li><span class="yr">2026</span><div><a class="pt" href="https://publications.goettingen-research-online.de/handle/2/182236">Can the Use of Derivatives Affect Cognition? A Large-Scale Empirical Study on Morphological Derivation and the Korean Blue-Green Spectrum</a><p class="au"><b>Kai Park</b></p><p class="ve">MA thesis, University of Göttingen</p></div><span class="kind">Thesis</span></li>
+        <li><span class="yr">2026</span><div><a class="pt" href="https://github.com/bakeyeon/light-verbs-heavy-meaning">Light Verbs, Heavy Meaning? Informativity, frequency and the morpho-syntactic interface of Korean simplex verbs and light verb constructions</a><p class="au"><b>Kai Park</b></p><p class="ve">Working paper</p></div><span class="kind">Working paper</span></li>
+        <li><span class="yr">2025</span><div><a class="pt" href="https://doi.org/10.5281/zenodo.24326464">How Much Sentiment Can Be Carried by Modal Particles?</a><p class="au"><b>Kai Park</b></p><p class="ve">Term paper · Zenodo</p></div><span class="kind">Term paper</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt proto" aria-labelledby="h-proto">
+    <div class="band">
+      <span class="label">Prototyping</span>
+      <div class="proto-card">
+        <div class="proto-vid"><video data-loop src="assets/video/hogwarts-loop.mp4" poster="assets/video/hogwarts-loop.jpg" muted loop playsinline preload="none" aria-label="Silent video: Kai Park opens a letter, puts on school robes, reads in a wizard library, flies on a broom over a castle and casts a glowing whale, made with AI image and video models"></video></div>
+        <div class="proto-text">
+          <h2 id="h-proto">Casting magic without spells</h2>
+          <p>When a new image model came out, I tried it right away: a few prompts, and I was reading by lamplight in a wizard library. Quick experiments like this are how I learn what a model can and cannot do.</p>
+          <p class="gloss">Stills made with Gemini's image model (nano-banana), animated with Veo 2 in Google AI Studio.</p>
+          <a class="cta" href="https://kaiwritesornot.medium.com/how-to-be-a-%EF%B8%8Fhogwart-student-%EF%B8%8Fin-couple-of-minutes-fc3a88fe1f5a">Read the post <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -115,7 +155,9 @@
       <a href="https://github.com/bakeyeon">GitHub</a>
     </span>
   </footer>
-  <script src="assets/news.js?v=11"></script>
-  <script src="assets/main.js?v=40"></script>
+  <script src="assets/news.js?v=12"></script>
+  <script src="assets/main.js?v=41"></script>
+  <script src="assets/land-dots.js?v=1"></script>
+  <script src="assets/hero-globe.js?v=1"></script>
 </body>
 </html>

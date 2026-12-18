@@ -131,6 +131,27 @@
     document.querySelectorAll('ul.news[data-limit]').forEach(ul => {
       ul.innerHTML = window.NEWS.slice(0, Number(ul.dataset.limit) || 4).map(row).join('');
     });
+    // home: the latest few as cards, each with a small two-tone icon by kind
+    const ICON = {
+      community: '<circle cx="9" cy="9" r="3.2" class="f"/><circle cx="16" cy="10" r="2.6" class="f2"/><path d="M9 5.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM3.8 19c.5-3 2.5-4.6 5.2-4.6s4.7 1.6 5.2 4.6M16 7.4a2.6 2.6 0 1 1 0 5.2M17.4 14.6c1.8.4 2.9 1.8 3.2 4.4"/><path d="M12 3.2l.5 1 1 .2-.8.7.2 1-.9-.5-.9.5.2-1-.8-.7 1-.2z" class="spark"/>',
+      milestone: '<path d="M12 4 2.5 9 12 14l9.5-5z" class="f"/><path d="M12 4 2.5 9 12 14l9.5-5zM6.5 11.2V16c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3v-4.8M21.5 9v5.2"/><circle cx="21.5" cy="15.4" r="1.1" class="f2"/>',
+      talk: '<rect x="8.5" y="3" width="7" height="11" rx="3.5" class="f"/><path d="M8.5 6.5a3.5 3.5 0 0 1 7 0v4a3.5 3.5 0 0 1-7 0zM5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v3.5M8.5 20.5h7"/><path d="M19.6 3.6l.4.9.9.2-.7.6.2.9-.8-.4-.8.4.2-.9-.7-.6.9-.2z" class="spark"/>',
+      event: '<path d="M2.5 19 9 8.5l3.5 5.5 2.5-3.5 6.5 8.5z" class="f"/><path d="M2.5 19 9 8.5l3.5 5.5 2.5-3.5 6.5 8.5zM7.3 11.2l1.7 1.3 1.6-1.4"/><circle cx="18" cy="5.5" r="2" class="f2"/>',
+      paper: '<path d="M6 3h8.5L19 7.5V21H6z" class="f"/><path d="M6 3h8.5L19 7.5V21H6zM14.5 3v4.5H19M9 12h7M9 15h7M9 18h4.5"/><path d="M20 15.2l.5 1 1 .2-.8.7.2 1-.9-.5-.9.5.2-1-.8-.7 1-.2z" class="spark"/>',
+      writing: '<path d="M4 20l1.2-4.6L15.5 5.1a2 2 0 0 1 2.9 0l.5.5a2 2 0 0 1 0 2.9L8.6 18.8z" class="f"/><path d="M4 20l1.2-4.6L15.5 5.1a2 2 0 0 1 2.9 0l.5.5a2 2 0 0 1 0 2.9L8.6 18.8zM14 6.6l3.4 3.4"/><circle cx="6" cy="6" r="1.6" class="f2"/>',
+      award: '<circle cx="12" cy="9" r="5.5" class="f"/><path d="M12 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zM8.6 13.4 7 21l5-2.6 5 2.6-1.6-7.6"/><path d="M12 6.6l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3z" class="spark"/>',
+      work: '<rect x="3" y="7.5" width="18" height="12" rx="2.5" class="f"/><path d="M3 10a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 10v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17zM9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18"/><circle cx="12" cy="12.5" r="1.3" class="f2"/>'
+    };
+    const TINT = { community: 'mint', milestone: 'lilac', talk: 'peach', event: 'sky', paper: 'mint', writing: 'sun', award: 'sun', work: 'sky' };
+    const TAG = { community: 'Community', milestone: 'Milestone', talk: 'Talk', event: 'Event', paper: 'Paper', writing: 'Writing', award: 'Award', work: 'Work' };
+    document.querySelectorAll('ul.news-cards[data-limit]').forEach(ul => {
+      ul.innerHTML = window.NEWS.slice(0, Number(ul.dataset.limit) || 4).map(n => {
+        const k = ICON[n.kind] ? n.kind : 'paper';
+        return '<li class="t-' + TINT[k] + '"><span class="nico"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg></span>' +
+          '<p class="n-meta"><span class="n-tag">' + (n.kind ? TAG[k] : 'News') + '</span> ' + n.label + '</p><p>' + (n.short || n.text) + '</p>' +
+          (n.more ? '<a class="arrow" href="' + n.more[0] + '">' + n.more[1] + ' <span aria-hidden="true">→</span></a>' : '') + '</li>';
+      }).join('');
+    });
     const archive = document.querySelector('.news-archive');
     if (archive) {
       const years = [...new Set(window.NEWS.map(n => n.date.slice(0, 4)))];
@@ -780,7 +801,7 @@
         town.innerHTML = '<img class="town-base" alt="" width="560" height="645" decoding="async">';
         town.firstChild.addEventListener('load', () => { if (town) town.classList.add('in'); });
         setTownSrc();
-        hero.insertBefore(town, hero.querySelector('.wash'));
+        hero.insertBefore(town, hero.querySelector('.wash') || hero.querySelector('.g-inner'));
         // a small cloth banner hung across the front of the globe's base
         banner = document.createElement('p');
         banner.className = 'ny-banner';
@@ -788,7 +809,7 @@
           '<path d="M10 20 L50 2 L90 20"/><circle cx="50" cy="2" r="1.6"/></svg>' +
           '<span class="en">Happy New Year 2027</span>';
         town.appendChild(banner);
-      } else if (hero) {
+      } else if (hero && !hero.classList.contains('ghero')) {   // the letter-globe hero keeps only the snow in December
         town = document.createElement('div');
         town.className = 'xmas-town'; town.setAttribute('aria-hidden', 'true');
         town.innerHTML = '<img class="town-base" alt="" width="720" height="504" decoding="async">' +
