@@ -5,13 +5,15 @@
       <stop offset=".5" stop-color="#8fcfd6"/>
       <stop offset="1" stop-color="#8fb0e8"/>
     </linearGradient>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
-      <stop offset=".45" stop-color="#ffffff" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
   </defs>
   <circle cx="24" cy="24" r="24" fill="url(#g)"/>
-  <circle cx="24" cy="24" r="15" fill="url(#glow)"/>
-  <path d="M24 9 C25.2 19.5 28.5 22.8 39 24 C28.5 25.2 25.2 28.5 24 39 C22.8 28.5 19.5 25.2 9 24 C19.5 22.8 22.8 19.5 24 9 Z" fill="#ffffff"/>
+  <g transform="translate(3.01 3.83) scale(.4116)">
+    <g fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="14" y="18" width="14" height="62" rx="3.5" stroke="none"/>
+      <rect x="74" y="18" width="14" height="62" rx="3.5" stroke="none"/>
+      <polygon points="28,44 50,18 65,18 28,64"/>
+      <polygon points="47,62 65,79 31,79"/>
+    </g>
+    <path fill="#2c6f73" d="M58.2 42.8C58.856 48.54 60.66 50.344 66.4 51C60.66 51.656 58.856 53.46 58.2 59.2C57.544 53.46 55.74 51.656 50 51C55.74 50.344 57.544 48.54 58.2 42.8Z"/>
+  </g>
 </svg>
