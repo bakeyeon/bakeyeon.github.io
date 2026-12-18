@@ -75,6 +75,7 @@ Computational linguist working at the intersection of empirical linguistics and 
 
 ## Honors and awards
 
+- Invited Speaker (Peer-Reviewed Session), APAC AI for Science DevFest 2026, issued by Google Researcher Groups (GDG AI for Science), Dec 2026. Selected through peer review (40 accepted out of 100 submissions) for a 30-minute virtual talk, "Beyond Benchmarks: How Empirical Linguistics and Cloud Infrastructure Empower Human-Centric AI Evaluation", at the inaugural event (about 300 attendees across 14+ countries). https://bakeyeon.github.io/talk.html
 - Google Cloud TPU Research Cloud grantee (2026). Architected and open-sourced a Python-based Spot TPU orchestration tool that streamlines environment setup for fellow TRC researchers. https://github.com/bakeyeon/gcloud-tpu-spot-automator
 - The Next Century Humanities Scholarship: full-ride national scholarship, Ministry of Education, Korea (2011).
 - Invited to the Frontier Research Club 2026 series.
