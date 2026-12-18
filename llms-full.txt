@@ -46,7 +46,7 @@ Computational linguist working at the intersection of empirical linguistics and 
 ## Work experience
 
 ### Computational Linguist: Independent Researcher (Dec 2026 – present, remote)
-- Independent research in computational linguistics, publishing under the Cohere Labs Community affiliation.
+- Independent research in computational linguistics, publishing under the Cohere Labs Community affiliation. Continuing research projects begun during my MA, alongside new work.
 - Member of the Cohere Labs Open Science Community (since Dec 2026) and the ACL (since Oct 2026).
 - Recent work: The Grue Divide (PANDORA @ EMNLP 2026, sole author) and an invited talk at APAC AI for Science DevFest 2026 (peer-reviewed; 40 of 100 submissions accepted).
 
