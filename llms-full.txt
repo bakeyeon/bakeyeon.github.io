@@ -88,6 +88,11 @@ Computational linguist working at the intersection of empirical linguistics and 
 - Teaching Korean as a Foreign Language (Level 2), National Institute of Korean Language (2024)
 - Language certifications: EF SET English (C1 Advanced, 2024) · TestDaF (CEFR C1, 2019) · IELTS Academic (CEFR C1, 2023)
 
+## Memberships
+
+- Member, Association for Computational Linguistics (ACL), Oct 2026 – present
+- Member, Cohere Labs Open Science Community, Dec 2026 – present
+
 ## Talks
 
 - Invited speaker, APAC AI for Science DevFest 2026 (Google Researcher Groups, GDG AI for Science), Nov 27–28, 2026. https://bakeyeon.github.io/talk.html
